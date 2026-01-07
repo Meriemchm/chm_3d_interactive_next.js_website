@@ -14,7 +14,7 @@ export default function Hero() {
 
   return (
     <Container>
-      <div className="relative min-w-screen mx-auto h-screen overflow-hidden">
+      <div className="relative mx-auto flex flex-col justify-center items-center h-screen overflow-hidden">
         {/* Texte principal */}
         <div
           className="
@@ -22,10 +22,8 @@ export default function Hero() {
                 top-1/3 -translate-y-1/2
                 md:top-42 md:translate-y-0
                 left-0
-                right-0 md:right-56
-                md:text-center
-                  text-start
-
+                right-0 
+                text-center
                 font-aboreto
                 px-4 md:px-0
               "
@@ -46,11 +44,10 @@ export default function Hero() {
 
           <Image
             className="
-            hidden md:block
               absolute
-              top-100
+              top-52 sm:top-72 md:top-100
               left-1/2
-              w-250 h-250 sm:w-56 sm:h-56 md:w-250 md:h-250
+              w-40 h-40 sm:w-56 sm:h-56 md:w-250 md:h-250
               -translate-x-1/2 -translate-y-1/2
               blur-md
              
@@ -63,7 +60,7 @@ export default function Hero() {
 
           <h1
             ref={titleRef}
-            className="text-6xl lg:text-8xl font-bold"
+            className="text-5xl lg:text-8xl font-bold"
           >
             AI studio.
           </h1>
@@ -73,7 +70,7 @@ export default function Hero() {
         <div
           className="
             absolute inset-0 top-0
-            left-0 sm:-left-20 md:-left-60
+            left-0 right-0
             flex items-center justify-center
           "
         >
@@ -89,7 +86,7 @@ export default function Hero() {
           hidden md:flex flex-col
             absolute
             top-40 sm:top-50
-            left-4 sm:left-6 md:left-0
+            left-0
             md:top-auto md:bottom-10
             text-white
             max-w-xs
@@ -111,7 +108,7 @@ export default function Hero() {
           hidden md:flex
             absolute
             bottom-6 sm:bottom-10
-            right-62
+            right-0
             text-white
              flex-col items-end gap-4
             max-w-xs

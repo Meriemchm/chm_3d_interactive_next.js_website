@@ -1,12 +1,8 @@
-import dynamic from "next/dynamic";
-
-const Spline = dynamic(() => import("@splinetool/react-spline"), {
-  ssr: false,
-});
+import Spline from "@splinetool/react-spline";
 
 export const Object = () => (
   <Spline
     className="w-full h-full"
-    scene="https://draft.spline.design/ZsnUssjFBC8abbde/scene.splinecode"
+    scene="https://prod.spline.design/4aUX6B9Sio5lMO7u/scene.splinecode"
   />
 );

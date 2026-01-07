@@ -11,11 +11,6 @@ export const NavbarData = [
   },
   {
     id: 3,
-    name: "Faq",
-    link: "/Faq",
-  },
-  {
-    id: 4,
     name: "contact",
     link: "/contact",
   },
