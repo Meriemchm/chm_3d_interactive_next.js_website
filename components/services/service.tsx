@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ServiceData } from "@/data/ServiceData";
-import ServiceCard from "../ui/card";
+import ServiceCard from "./service-card";
 
 const AUTO_SLIDE_DELAY = 4000;
 

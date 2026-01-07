@@ -39,7 +39,7 @@ export default function Arrows() {
 
   return (
     <svg
-      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+      className="hidden md:block  absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
       width="600"
       height="600"
       viewBox="-300 -300 600 600"
