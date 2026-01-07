@@ -29,7 +29,11 @@ export default function Services() {
         />
 
         {/* Contenu */}
-        <TitleHeader title="OUR SERVICES" className=" font-aboreto  text-4xl md:text-5xl" />
+        <TitleHeader
+          title="OUR SERVICES"
+          className="font-aboreto text-4xl md:text-5xl px-2 md:px-0 text-left"
+        />
+
         <Service />
 
         <motion.div

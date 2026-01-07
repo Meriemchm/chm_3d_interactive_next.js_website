@@ -5,22 +5,20 @@ import { useGsapCountUp } from "@/hooks/useGsapCountUp";
 import { useRef } from "react";
 import StatsGridData from "@/data/StatsGridData ";
 
+
 export default function StatsGrid() {
   const stats = StatsGridData;
   const { setRef, trigger } = useGsapCountUp();
   const triggered = useRef(false);
 
   return (
-    <div
-      className="
-  w-full md:w-1/2
-  grid grid-cols-3
-  gap-6
-  items-center
-  text-center
-  mt-10 md:mt-0
-"
-    >
+  <div className="
+      w-full md:w-1/2
+      flex items-center justify-center gap-12  /* Mobile: colonne centrée */
+      md:grid md:grid-cols-3 md:gap-6 md:items-center
+      text-center
+      mt-10 md:mt-0
+    ">
       {stats.map((stat, index) => (
         <motion.div
           key={index}
