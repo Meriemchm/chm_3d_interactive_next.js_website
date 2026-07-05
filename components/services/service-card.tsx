@@ -87,7 +87,7 @@ export default function ServiceCard({
         <p className="text-sm text-white/60">{item.description}</p>
       </div>
 
-      <button className="self-start text-sm bg-white text-black border border-white/50 rounded-full px-5 py-2 hover:bg-transparent hover:text-white transition">
+      <button className="self-start text-sm cursor-pointer bg-white text-black border border-white/50 rounded-full px-5 py-2 hover:bg-transparent hover:text-white transition">
         Learn more
       </button>
     </motion.div>
