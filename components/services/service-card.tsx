@@ -12,6 +12,8 @@ type Props = {
   position: number;
   active: boolean;
   onSwipe: () => void;
+  onDragStart: () => void;
+  onDragEnd: () => void;
 };
 
 const positions = [
@@ -25,6 +27,8 @@ export default function ServiceCard({
   position,
   active,
   onSwipe,
+  onDragStart,
+  onDragEnd,
 }: Props) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 200], [-8, 8]);
@@ -35,22 +39,26 @@ export default function ServiceCard({
       ? {
           x: [-50, positions[position].x],
           opacity: [0, positions[position].opacity],
-        } 
+        }
       : position === 2
-      ? {
-          x: [50, positions[position].x],
-          opacity: [0, positions[position].opacity],
-        } 
-      : {}; 
+        ? {
+            x: [50, positions[position].x],
+            opacity: [0, positions[position].opacity],
+          }
+        : {};
 
   return (
     <motion.div
       drag={active ? "x" : false}
       dragConstraints={{ left: 0, right: 0 }}
       style={{ x, rotate, zIndex: positions[position].z }}
-      onDragStart={() => setIsDragging(true)}
+      onDragStart={() => {
+        setIsDragging(true);
+        onDragStart();
+      }}
       onDragEnd={(_, info) => {
         setIsDragging(false);
+        onDragEnd();
         if (Math.abs(info.offset.x) > 120) onSwipe();
       }}
       animate={
@@ -65,7 +73,6 @@ export default function ServiceCard({
       initial={fadeMirrorAnimation}
       whileInView={fadeMirrorAnimation}
       viewport={{ once: true, amount: 0.5 }}
-
       transition={{ type: "spring", stiffness: 260, damping: 30 }}
       className="absolute left-1/2 top-3/5 -translate-x-1/2 -translate-y-1/2
        w-80 h-96 rounded-2xl overflow-hidden
