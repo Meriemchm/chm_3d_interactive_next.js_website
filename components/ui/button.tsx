@@ -18,7 +18,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const baseClasses = "transition text-sm md:text-base rounded-full";
+    const baseClasses = "transition text-sm md:text-base rounded-full cursor-pointer";
 
     const variants = {
       default:
