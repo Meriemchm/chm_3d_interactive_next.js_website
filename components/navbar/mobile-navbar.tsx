@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import NavbarLinks from "../ui/navbar-links";
+import Image from "next/image";
+import { motion } from "framer-motion";
 
 interface MobileNavbarProps {
   items: { name: string; link: string }[];
@@ -16,30 +17,62 @@ const MobileNavbar: React.FC<MobileNavbarProps> = ({ items }) => {
   return (
     <>
       {/* Mobile Navbar */}
-      <div className="md:hidden rounded-full p-4 flex w-full justify-between items-center">
+      <div className="md:hidden flex w-full justify-between items-center px-4 py-6">
         {/* Logo */}
         <Link href={"/"}>
-          <p className="capitalize font-extralight text-xl leading-normal ">
+          <p className="capitalize font-extralight text-xl leading-normal text-white">
             AI. Studio
           </p>
         </Link>
 
         {/* Hamburger Icon */}
-        <div className="text-3xl cursor-pointer z-210" onClick={toggleMenu}>
+        <div className="cursor-pointer z-50" onClick={toggleMenu}>
           {open ? (
-            <X className="w-7 h-7 text-black fixed top-6 right-6" strokeWidth={1} />
+            <X className="w-7 h-7 text-white" strokeWidth={1.5} />
           ) : (
-            <Menu className="w-7 h-7 text-white" strokeWidth={1} />
+            <Menu className="w-7 h-7 text-white" strokeWidth={1.5} />
           )}
         </div>
       </div>
 
       {/* Mobile Menu */}
       {open && (
-        <div className="flex flex-col justify-center items-center fixed z-200 gap-8 px-5 top-0 left-0 w-full min-h-screen bg-white text-black">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          className="fixed inset-0 z-40 bg-black flex flex-col justify-center items-center gap-12"
+        >
+          {/* Decorative circles */}
+          <Image
+            className="absolute -bottom-80 left-0 w-96 h-96 -translate-x-1/2 -translate-y-1/2 blur-md"
+            height={800}
+            width={800}
+            alt="circle"
+            src="/circle.svg"
+          />
+          <Image
+            className="absolute top-50 rotate-90 -right-32 w-96 h-96 translate-x-1/2 -translate-y-1/2 blur-md"
+            height={800}
+            width={800}
+            alt="circle"
+            src="/circle.svg"
+          />
+
           {/* Nav Items */}
-          <NavbarLinks items={items} onClick={toggleMenu} className="text-3xl mr-auto p-2" />
-        </div>
+          <div className="z-50 flex flex-col gap-6 items-center">
+            {items.map((item,index) => (
+              <Link
+                key={index}
+                href={item.link}
+                onClick={toggleMenu}
+                className="font-aboreto text-4xl text-white capitalize hover:opacity-70 transition-opacity"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </motion.div>
       )}
     </>
   );

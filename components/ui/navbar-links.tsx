@@ -19,7 +19,7 @@ export default function NavbarLinks({ items, onClick, className }: NavbarItem) {
           <Link
             href={item.link}
             onClick={onClick}
-            className="hover:text-primary/80 transition"
+            className="text-primary hover:text-neutral-200 transition"
           >
             {item.name}
           </Link>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import NavbarLinks from "../ui/navbar-links";
 import Button from "../ui/button";
 
-
 interface DesktopNavbarProps {
   items: { name: string; link: string }[];
 }
@@ -20,9 +19,9 @@ const DesktopNavbar: React.FC<DesktopNavbarProps> = ({ items }) => {
         <NavbarLinks items={items} />
       </div>
 
-      <Button>
-        Get Started
-      </Button>
+      <Link href="/">
+        <Button>Get Started</Button>
+      </Link>
     </div>
   );
 };
